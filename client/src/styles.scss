@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet CSS */
+@import 'leaflet/dist/leaflet.css';
+
+@layer base {
+  :root {
+    /* Default Light Mode */
+    --color-bg: #F1F4F6;
+    --color-card: #FFFFFF;
+    --color-text-main: #495057;
+    --color-text-muted: #888888;
+    --color-border: #E9ECEF;
+    --color-sidebar-bg: #FFFFFF;
+
+    /* Default Color Palette: Blue */
+    --color-primary: #3F6AD8; 
+    --color-secondary: #6C757D;
+    --color-accent: #3AC47D; 
+    --header-bg: linear-gradient(to right, #1e3c72, #2a5298);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] {
+    --color-bg: #121212;
+    --color-card: #1E1E1E;
+    --color-text-main: #E0E0E0;
+    --color-text-muted: #9E9E9E;
+    --color-border: #333333;
+    --color-sidebar-bg: #1A1A1A;
+  }
+
+  /* Color Palettes */
+  .color-purple {
+    --color-primary: #673AB7;
+    --header-bg: linear-gradient(to right, #673AB7, #512DA8);
+  }
+  
+  .color-blue {
+    --color-primary: #3F6AD8;
+    --header-bg: linear-gradient(to right, #1e3c72, #2a5298);
+  }
+  
+  .color-green {
+    --color-primary: #11998e;
+    --header-bg: linear-gradient(to right, #11998e, #38ef7d);
+    --color-accent: #F59E0B; /* contrasting accent */
+  }
+  
+  .color-red {
+    --color-primary: #cb2d3e;
+    --header-bg: linear-gradient(to right, #cb2d3e, #ef473a);
+  }
+
+  .color-orange {
+    --color-primary: #F59E0B;
+    --header-bg: linear-gradient(to right, #f12711, #f5af19);
+  }
+
+  body {
+    @apply bg-background text-textMain antialiased overflow-x-hidden min-h-screen w-full m-0 transition-colors duration-300;
+  }
+}

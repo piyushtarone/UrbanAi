@@ -1,0 +1,82 @@
+<section class="analytics-section" id="analytics">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="sub-title">By the Numbers</span>
+      <h2 class="section-title">Outcomes you can <span class="gradient-text">measure.</span></h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="label">Total Issues</span>
+        <div class="value">12,840</div>
+        <div class="trend up">+12% vs last month</div>
+      </div>
+      
+      <div class="stat-card">
+        <span class="label">Resolved</span>
+        <div class="value">87%</div>
+        <div class="progress-bar">
+          <div class="progress" style="width: 87%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="label">Active Problems</span>
+        <div class="value">1,284</div>
+        <div class="trend down">-5% vs last week</div>
+      </div>
+    </div>
+
+    <div class="charts-container">
+      <div class="chart-box main-chart">
+        <div class="chart-header">
+          <div>
+            <span class="label">Issues Over Time</span>
+            <h4 class="chart-title">Last 12 months</h4>
+          </div>
+          <div class="chart-stat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5H7z"/></svg>
+            24% vs last year
+          </div>
+        </div>
+        <div class="chart-placeholder">
+          <!-- Simple SVG Area Chart Simulation -->
+          <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#00F2FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,180 Q100,160 200,140 T400,100 T600,60 T800,20 L800,200 L0,200 Z" fill="url(#chartGradient)"/>
+            <path d="M0,180 Q100,160 200,140 T400,100 T600,60 T800,20" fill="none" stroke="#00F2FF" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="chart-box secondary-chart">
+        <div class="chart-header">
+          <span class="label">Category Split</span>
+          <h4 class="chart-title">By type</h4>
+        </div>
+        <div class="chart-placeholder donut">
+          <!-- Simple SVG Donut Chart Simulation -->
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="15"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#00F2FF" stroke-width="15" stroke-dasharray="180 251" stroke-dashoffset="0"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#7000FF" stroke-width="15" stroke-dasharray="60 251" stroke-dashoffset="-180"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#3B82F6" stroke-width="15" stroke-dasharray="30 251" stroke-dashoffset="-240"/>
+          </svg>
+          <div class="donut-center">
+            <span class="total">100%</span>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="dot cyan"></span> Infrastructure</div>
+          <div class="legend-item"><span class="dot purple"></span> Safety</div>
+          <div class="legend-item"><span class="dot blue"></span> Other</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

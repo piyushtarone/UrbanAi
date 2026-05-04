@@ -1,0 +1,15 @@
+<section class="how-section" id="how-it-works">
+  <div class="section-header">
+    <span class="sub-title">The Process</span>
+    <h2 class="section-title">How UrbanAI Works</h2>
+  </div>
+
+  <div class="steps-container">
+    <div class="step-card" *ngFor="let step of steps">
+      <div class="step-number">{{step.number}}</div>
+      <h3 class="step-title">{{step.title}}</h3>
+      <p class="step-description">{{step.description}}</p>
+      <div class="step-line" *ngIf="step.number !== '03'"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="features-section" id="features">
+  <div class="section-header">
+    <span class="sub-title">Capabilities</span>
+    <h2 class="section-title">A platform built to <span class="gradient-text">listen, learn, and act.</span></h2>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card" *ngFor="let feature of features">
+      <div class="card-glow"></div>
+      <div class="icon-wrapper">
+        <div class="icon-bg"></div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" *ngIf="feature.icon === 'insights'"></path>
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" *ngIf="feature.icon === 'reporting'"></path>
+          <circle cx="12" cy="10" r="3" *ngIf="feature.icon === 'reporting'"></circle>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" *ngIf="feature.icon === 'mapping'"></polyline>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" *ngIf="feature.icon === 'transparency'"></path>
+          <polyline points="9 11 12 14 22 4" *ngIf="feature.icon === 'transparency'"></polyline>
+        </svg>
+      </div>
+      <h3 class="card-title">{{feature.title}}</h3>
+      <p class="card-description">{{feature.description}}</p>
+    </div>
+  </div>
+</section>

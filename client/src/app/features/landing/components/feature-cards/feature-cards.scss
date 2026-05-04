@@ -1,0 +1,114 @@
+@import "../../styles/variables";
+
+.features-section {
+  padding: 100px 8%;
+  background: $bg-dark;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+
+  .sub-title {
+    color: $accent-cyan;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 3rem;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-description {
+    font-size: 1.125rem;
+    color: $text-muted;
+    line-height: 1.6;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  @include glassmorphism;
+  padding: 3rem 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: rgba($accent-cyan, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+
+    .card-glow {
+      opacity: 1;
+    }
+
+    .icon-wrapper {
+      transform: scale(1.1);
+      color: $accent-cyan;
+    }
+  }
+}
+
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba($accent-cyan, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.icon-wrapper {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+  margin-bottom: 2rem;
+  transition: all 0.4s ease;
+  position: relative;
+
+  .icon-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    z-index: -1;
+  }
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.card-description {
+  font-size: 0.9375rem;
+  color: $text-muted;
+  line-height: 1.6;
+}

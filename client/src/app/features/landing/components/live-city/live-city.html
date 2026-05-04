@@ -1,0 +1,63 @@
+<section class="live-city-section" id="live-city">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="sub-title">Live City Overview</span>
+      <h2 class="section-title">The pulse of your city, <br><span class="gradient-text">visualized.</span></h2>
+      
+      <div class="view-switcher">
+        <button class="switch-btn active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Map View
+        </button>
+        <button class="switch-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+          List View
+        </button>
+        <button class="switch-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          Stats View
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div class="filter-options">
+          <button *ngFor="let cat of categories" 
+                  [class.active]="selectedCategory === cat"
+                  (click)="setCategory(cat)">
+            {{cat}}
+          </button>
+        </div>
+      </div>
+      
+      <div class="filter-group">
+        <span class="filter-label">Status</span>
+        <div class="filter-options">
+          <button *ngFor="let stat of statuses"
+                  [class.active]="selectedStatus === stat"
+                  (click)="setStatus(stat)">
+            {{stat}}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div class="map-overlay-top">
+        <span class="live-indicator">
+          <span class="dot"></span> Live - 40.7128°N, 74.0060°W
+        </span>
+        <span class="signal-count">7 signals</span>
+      </div>
+      
+      <div class="map-placeholder">
+        <!-- We will integrate the real map component here -->
+        <app-map-view></app-map-view>
+      </div>
+
+      <div class="map-glow"></div>
+    </div>
+  </div>
+</section>

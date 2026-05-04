@@ -1,0 +1,213 @@
+@import "../../styles/variables";
+
+.live-city-section {
+  padding: 120px 8%;
+  background: $bg-dark;
+  position: relative;
+}
+
+.section-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .sub-title {
+    color: $accent-cyan;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 3.5rem;
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+
+    .gradient-text {
+      background: linear-gradient(90deg, $accent-cyan, $accent-blue);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.view-switcher {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.4rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  .switch-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $text-muted;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &.active {
+      background: linear-gradient(90deg, #00F2FF, #00D1FF);
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+    }
+
+    &:hover:not(.active) {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+.filters-bar {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .filter-label {
+    font-size: 0.875rem;
+    color: $text-muted;
+  }
+
+  .filter-options {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.3rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    button {
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: $text-muted;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+
+      &:hover:not(.active) {
+        color: #fff;
+      }
+    }
+  }
+}
+
+.map-container {
+  height: 600px;
+  background: #080C14;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+
+  .map-placeholder {
+    width: 100%;
+    height: 100%;
+    
+    app-map-view {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+}
+
+.map-overlay-top {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+
+  .live-indicator {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: $accent-cyan;
+      border-radius: 50%;
+      box-shadow: 0 0 10px $accent-cyan;
+    }
+  }
+
+  .signal-count {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-muted;
+    font-size: 0.8125rem;
+  }
+}
+
+.map-glow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 200px;
+  background: radial-gradient(circle, rgba($accent-cyan, 0.15) 0%, transparent 70%);
+  filter: blur(50px);
+  z-index: 1;
+  pointer-events: none;
+}

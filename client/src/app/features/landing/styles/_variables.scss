@@ -1,0 +1,23 @@
+// Landing Page Theme Variables
+$bg-dark: #0B0F19;
+$bg-card: rgba(255, 255, 255, 0.03);
+$border-glass: rgba(255, 255, 255, 0.1);
+$text-main: #FFFFFF;
+$text-muted: #94A3B8;
+
+$accent-cyan: #00F2FF;
+$accent-purple: #7000FF;
+$accent-blue: #3B82F6;
+
+$font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+
+@mixin glassmorphism {
+  background: $bg-card;
+  backdrop-filter: blur(12px);
+  border: 1px solid $border-glass;
+  border-radius: 16px;
+}
+
+@mixin neon-glow($color) {
+  box-shadow: 0 0 20px rgba($color, 0.3), 0 0 40px rgba($color, 0.1);
+}
