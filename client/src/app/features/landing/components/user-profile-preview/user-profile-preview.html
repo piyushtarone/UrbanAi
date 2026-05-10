@@ -1,0 +1,64 @@
+<section class="py-24 bg-background relative overflow-hidden" id="impact">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto glass p-12 rounded-[4rem] border-white/10 relative">
+      <div class="absolute top-0 right-0 p-12 hidden lg:block opacity-10">
+        <svg width="200" height="200" viewBox="0 0 100 100" fill="currentColor"><path d="M50 0L61.2 38.8H100L68.8 61.2L80 100L50 77.6L20 100L31.2 61.2L0 38.8H38.8L50 0Z"/></svg>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-12">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-6">
+              Post-Action Dashboard
+            </div>
+            <h2 class="text-4xl lg:text-5xl font-bold mb-8">Visualize Your <br><span class="neon-text-blue">Real-World Impact</span></h2>
+            <p class="text-lg text-textMuted leading-relaxed">UrbanAI doesn't just record issues; it tracks the ripples of change you create. See how your contributions directly improve the lives of your neighbors and the efficiency of your city.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-8">
+            <div *ngFor="let stat of stats" class="space-y-1">
+              <div class="text-3xl font-bold text-primary">{{stat.value}}</div>
+              <div class="text-xs uppercase tracking-wider text-textMuted font-bold">{{stat.label}}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Profile Card Mockup -->
+          <div class="glass p-8 rounded-[3rem] border-white/10 shadow-2xl relative z-10 animate-float">
+            <div class="flex items-center gap-6 mb-12">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary p-1">
+                <div class="w-full h-full rounded-full bg-background flex items-center justify-center text-3xl">👤</div>
+              </div>
+              <div>
+                <h4 class="text-2xl font-bold">Alex Rivera</h4>
+                <div class="text-sm text-primary font-bold">Level 4: Urban Architect</div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold uppercase text-textMuted">
+                  <span>Progress to Level 5</span>
+                  <span>85%</span>
+                </div>
+                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                  <div class="w-[85%] h-full bg-gradient-to-r from-primary to-secondary"></div>
+                </div>
+              </div>
+
+              <div class="flex gap-3 pt-6 border-t border-white/5">
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-2xl" title="Top Contributor">🏆</div>
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-2xl" title="First Report">🎖️</div>
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-2xl" title="Verified Hero">✅</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative glow -->
+          <div class="absolute -inset-10 bg-primary/10 blur-[100px] rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,45 +1,110 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink, Router } from '@angular/router';
+import { take } from 'rxjs';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [CommonModule, RouterLink],
   template: `
-    <header class="h-[60px] bg-[var(--header-bg)] flex items-center justify-between px-6 z-10 shadow-md text-white transition-all duration-300">
+    <header class="h-[80px] bg-[#050507]/90 backdrop-blur-xl flex items-center justify-between px-6 md:px-12 z-50 sticky top-0 border-b border-white/5 text-white transition-all duration-300">
       
-      <!-- Left side: Search -->
-      <div class="flex items-center">
-        <button class="p-2 rounded-full hover:bg-white/10 transition-colors mr-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </button>
-        <input type="text" placeholder="Search..." class="hidden md:block bg-white/10 border border-white/20 text-white text-sm rounded-full pl-4 pr-4 py-1.5 focus:outline-none focus:bg-white/20 transition-colors placeholder-white/60 w-64">
+      <!-- Left side: Logo -->
+      <div class="flex items-center gap-10">
+        <a routerLink="/" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 bg-primary rounded-2xl flex items-center justify-center shadow-2xl shadow-primary/40 group-hover:scale-105 transition-all duration-500 rotate-3 group-hover:rotate-0">
+            <span class="text-2xl font-black italic text-white">U</span>
+          </div>
+          <span class="text-2xl font-bold tracking-tighter hidden md:block">URBAN<span class="text-primary italic">AI</span></span>
+        </a>
       </div>
       
-      <!-- Right side: Notifications & Profile -->
-      <div class="flex items-center space-x-2 md:space-x-4">
+      <!-- Right side: Actions -->
+      <div class="flex items-center gap-6">
         
-        <!-- Notifications -->
-        <button class="relative w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-          <!-- Notification badge -->
-          <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-[var(--header-bg)] rounded-full"></span>
-        </button>
-        
-        <!-- User Profile -->
-        <div class="flex items-center space-x-3 pl-2 border-l border-white/20 cursor-pointer hover:opacity-80 transition-opacity">
-          <div class="hidden md:block text-right leading-tight">
-            <p class="text-sm font-semibold">City Admin</p>
-            <p class="text-[10px] opacity-70">Authority Level</p>
+        <ng-container *ngIf="authService.user$ | async as user; else guestActions">
+          <!-- User Profile Brief -->
+          <div class="flex items-center gap-5 pl-6 border-l border-white/10">
+            <div class="hidden md:flex flex-col items-end leading-tight">
+              <p class="text-sm font-bold text-white">{{ user.name }}</p>
+              <p class="text-[10px] font-black uppercase tracking-widest" 
+                 [ngClass]="user.role === 'admin' ? 'text-rose-400' : 'text-emerald-400'">
+                {{ user.role === 'admin' ? 'Administrator' : 'Active Citizen' }}
+              </p>
+            </div>
+            
+            <div class="relative group">
+              <img [src]="user.picture || 'https://ui-avatars.com/api/?name=' + user.name + '&background=' + (user.role === 'admin' ? 'F43F5E' : '10B981') + '&color=fff'" 
+                   class="w-11 h-11 rounded-2xl border-2 border-white/10 group-hover:border-primary transition-all duration-300 cursor-pointer object-cover shadow-lg" 
+                   [alt]="user.name">
+              
+              <!-- Dropdown -->
+              <div class="absolute right-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                <div class="w-64 bg-[#0d0d12] border border-white/10 rounded-[1.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-2xl">
+                  <!-- Citizen Info -->
+                  <div *ngIf="user.role !== 'admin'" class="p-5 border-b border-white/5 bg-white/[0.02]">
+                    <p class="text-xs text-textMuted uppercase font-bold tracking-widest mb-1">Impact Score</p>
+                    <p class="text-2xl font-black text-emerald-400">{{ user.impactScore }} <span class="text-[10px] text-textMuted font-normal">XP</span></p>
+                  </div>
+                  <!-- Admin Info -->
+                  <div *ngIf="user.role === 'admin'" class="p-5 border-b border-white/5 bg-rose-500/5">
+                    <p class="text-xs text-rose-400 uppercase font-bold tracking-widest mb-1">System Status</p>
+                    <p class="text-lg font-black text-white">Full Authority Access</p>
+                  </div>
+
+                  <div class="p-2">
+                    <button (click)="goToDashboard()" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-sm rounded-xl font-medium">
+                      <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                      {{ user.role === 'admin' ? 'Command Center' : 'My Dashboard' }}
+                    </button>
+                    <button (click)="logout()" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-rose-500/10 text-rose-400 transition-colors text-sm rounded-xl font-medium">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[var(--color-primary)] font-bold text-sm">
-            CA
+        </ng-container>
+
+        <ng-template #guestActions>
+          <div class="flex items-center gap-4">
+            <a routerLink="/login" class="text-sm font-bold text-white/70 hover:text-white transition-colors mr-2">Login</a>
+            <a routerLink="/login" class="px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-black hover:bg-blue-600 transition-all shadow-xl shadow-primary/30 uppercase tracking-tighter">
+              Start Impact
+            </a>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-        </div>
+        </ng-template>
 
       </div>
     </header>
-  `
+  `,
+  styles: [`
+    :host { display: block; width: 100%; }
+    .text-primary { color: #3b82f6; }
+    .bg-primary { background-color: #3b82f6; }
+  `]
 })
-export class NavbarComponent {}
+export class NavbarComponent {
+  authService = inject(AuthService);
+  router = inject(Router);
+
+  logout() {
+    this.authService.logout();
+  }
+
+  goToDashboard() {
+    const user = this.authService.isAuthenticated() ? (this.authService as any).userSubject.value : null;
+    // Note: I can't access private userSubject. I should use observable or public getter.
+    this.authService.user$.pipe(take(1)).subscribe(user => {
+      if (user?.role === 'admin') {
+        this.router.navigate(['/admin/users']);
+      } else {
+        this.router.navigate(['/profile']);
+      }
+    });
+  }
+}

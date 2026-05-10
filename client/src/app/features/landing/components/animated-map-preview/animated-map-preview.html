@@ -1,4 +1,89 @@
-<div class="canvas-wrapper">
-  <canvas #mapCanvas></canvas>
-  <div class="grid-overlay"></div>
+<div class="canvas-wrapper group">
+  
+  <!-- Vertical Reels-style Slider (Background) -->
+  <div class="absolute inset-0 bg-slate-950 overflow-hidden">
+    <div #reelContainer 
+         class="h-full w-full flex flex-col"
+         [style.transform]="'translateY(-' + (currentEvidenceIndex * 100) + '%)'">
+      
+      <div *ngFor="let item of evidenceItems; let i = index" 
+           class="h-full w-full relative flex-shrink-0">
+        
+        <!-- Background Image -->
+        <img [src]="item.img" class="w-full h-full object-cover grayscale-[0.1] contrast-[1.1]"
+             [class.animate-subtle-zoom]="currentEvidenceIndex === i">
+        
+        <!-- Depth Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/60"></div>
+        <div class="absolute inset-0 bg-primary/5 mix-blend-overlay"></div>
+
+        <!-- Big Bold Title (Reels Style) -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <div class="overflow-hidden">
+            <h3 class="text-7xl lg:text-9xl font-black text-white/10 uppercase tracking-tighter leading-none translate-y-full animate-reveal">
+              {{item.title}}
+            </h3>
+          </div>
+          <div class="overflow-hidden -mt-4">
+            <h3 class="text-4xl lg:text-6xl font-serif italic text-white tracking-tight translate-y-full animate-reveal-delay">
+              {{item.label}}
+            </h3>
+          </div>
+        </div>
+
+        <!-- Location Badge -->
+        <div class="absolute bottom-32 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2 glass rounded-full border border-white/10">
+          <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+          <span class="text-[10px] font-mono text-white tracking-widest">{{item.location}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Network Overlay -->
+  <canvas #mapCanvas class="absolute inset-0 z-10 pointer-events-none opacity-30"></canvas>
+  
+  <!-- Tech Grids -->
+  <div class="grid-overlay z-20"></div>
+
+  <!-- Tech Frame -->
+  <div class="absolute inset-4 pointer-events-none border border-white/5 rounded-sm z-30">
+    <div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/20"></div>
+    <div class="absolute top-0 right-0 w-8 h-8 border-t border-r border-primary/20"></div>
+    <div class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-primary/20"></div>
+    <div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/20"></div>
+  </div>
+
+  <!-- HUD Status (Floating) -->
+  <div class="absolute top-8 left-8 space-y-2 pointer-events-none z-40">
+    <div class="flex items-center gap-2 bg-slate-950/40 backdrop-blur-md px-3 py-1.5 rounded-sm border border-white/5">
+      <div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+      <span class="text-[8px] font-mono text-primary uppercase tracking-[0.2em]">DETECTING_ANOMALY</span>
+    </div>
+    <div class="text-[10px] font-mono text-white/40 pl-1">{{evidenceItems[currentEvidenceIndex].id}}</div>
+  </div>
+
+  <!-- Reel Indicators (Right Side) -->
+  <div class="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-40">
+    <div *ngFor="let item of evidenceItems; let i = index"
+         [class.bg-primary]="currentEvidenceIndex === i"
+         [class.w-1.5]="currentEvidenceIndex === i"
+         [class.h-8]="currentEvidenceIndex === i"
+         [class.bg-white/20]="currentEvidenceIndex !== i"
+         [class.w-1]="currentEvidenceIndex !== i"
+         [class.h-4]="currentEvidenceIndex !== i"
+         class="rounded-full transition-all duration-500"></div>
+  </div>
+
+  <!-- AI Analysis Status Bar -->
+  <div class="absolute bottom-10 left-10 right-10 z-40">
+    <div class="flex justify-between items-end mb-2">
+      <div class="text-[8px] font-mono text-primary/60 uppercase tracking-[0.4em]">Processing_Evidence_Stream</div>
+      <div class="text-[8px] font-mono text-white/40">0{{currentEvidenceIndex + 1}} / 0{{evidenceItems.length}}</div>
+    </div>
+    <div class="h-[1px] bg-white/5 rounded-full overflow-hidden">
+      <div class="h-full bg-primary/40 transition-all duration-1000 ease-in-out" 
+           [style.width]="((currentEvidenceIndex + 1) / evidenceItems.length * 100) + '%'"></div>
+    </div>
+  </div>
 </div>

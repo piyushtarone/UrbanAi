@@ -1,0 +1,103 @@
+<section class="py-32 relative overflow-hidden bg-slate-950" id="how-it-works">
+  <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-24 items-center">
+    <div class="space-y-12">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-sm border border-white/5 text-slate-500 text-[10px] font-mono uppercase tracking-[0.3em]">
+          Community Journey
+        </div>
+        <h2 class="text-5xl lg:text-7xl font-serif tracking-tight leading-tight text-white">
+          Easy for <br>
+          <span class="text-primary italic">everyone.</span>
+        </h2>
+        <p class="text-xl text-slate-400 font-light leading-relaxed">
+          Our interface is designed to be accessible and intuitive. No complicated forms—just a few simple steps to make your voice heard.
+        </p>
+      </div>
+      
+      <div class="space-y-4">
+        <div *ngFor="let step of steps" 
+             [class.border-primary/40]="currentStep === step.id"
+             [class.bg-slate-900/50]="currentStep === step.id"
+             class="p-8 rounded-sm border border-white/5 transition-all duration-500 cursor-pointer group hover:bg-slate-900/30 relative overflow-hidden"
+             (click)="setStep(step.id)">
+          <!-- Progress Bar for Active Step -->
+          <div *ngIf="currentStep === step.id" class="absolute bottom-0 left-0 h-1 bg-primary/30 animate-progress-grow"></div>
+          
+          <div class="flex items-center gap-6">
+            <div [class.bg-primary]="currentStep === step.id"
+                 [class.text-slate-950]="currentStep === step.id"
+                 [class.bg-white/5]="currentStep !== step.id"
+                 [class.text-slate-500]="currentStep !== step.id"
+                 class="w-10 h-10 rounded-sm flex items-center justify-center text-sm font-bold transition-all shadow-xl">
+              0{{step.id}}
+            </div>
+            <div>
+              <h4 class="text-lg font-serif italic text-white">{{step.title}}</h4>
+              <p class="text-sm text-slate-500 font-medium">{{step.desc}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <!-- Device Mockup Simulation -->
+      <div class="mx-auto w-[320px] h-[660px] bg-slate-900 rounded-[3rem] border-8 border-slate-800 p-2 shadow-2xl relative overflow-hidden">
+        <div class="w-full h-full bg-slate-950 rounded-[2.5rem] overflow-hidden flex flex-col relative border border-white/5">
+          
+          <!-- App Header -->
+          <div class="px-8 py-10 flex items-center justify-between border-b border-white/5">
+            <div class="space-y-1">
+              <div class="text-[8px] text-slate-500 uppercase font-mono tracking-widest">Urban AI // App</div>
+              <div class="text-xs font-bold text-white italic font-serif">Community Hub</div>
+            </div>
+            <div class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_10px_#10B981]"></div>
+          </div>
+          
+          <!-- App Content -->
+          <div class="flex-1 px-8 flex flex-col justify-center items-center text-center space-y-10">
+            <!-- Step 1 -->
+            <div *ngIf="currentStep === 1" class="animate-fade-in space-y-6">
+              <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto border border-primary/20">
+                <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h5 class="text-lg font-serif italic text-white">Location Found</h5>
+                <p class="text-[10px] text-slate-500 font-mono tracking-tighter">Your current neighborhood is active</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div *ngIf="currentStep === 2" class="animate-fade-in w-full space-y-6">
+              <div class="aspect-[4/5] bg-slate-900 rounded-xl border border-white/5 flex flex-col items-center justify-center space-y-4 shadow-inner group">
+                <svg class="w-10 h-10 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                </svg>
+                <span class="text-[8px] text-slate-500 font-mono uppercase tracking-widest">Optical Capture</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div *ngIf="currentStep === 3" class="animate-fade-in space-y-6">
+              <div class="w-24 h-24 bg-secondary/10 rounded-full flex items-center justify-center mx-auto border border-secondary/20">
+                <svg class="w-10 h-10 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h5 class="text-lg font-serif italic text-white">AI Analysis</h5>
+                <p class="text-[10px] text-slate-500 italic">"Identifying priority areas..."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ambient Glows -->
+      <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+      <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] -z-10"></div>
+    </div>
+  </div>
+</section>

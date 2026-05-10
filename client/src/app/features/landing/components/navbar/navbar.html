@@ -1,29 +1,78 @@
-<nav class="navbar">
-  <div class="nav-brand">
-    <div class="logo">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="32" height="32" rx="8" fill="url(#brand-gradient)"/>
-        <path d="M8 20L12 12L16 20L20 12L24 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="brand-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#00F2FF"/>
-            <stop offset="1" stop-color="#7000FF"/>
-          </linearGradient>
-        </defs>
-      </svg>
+<header class="fixed top-0 left-0 right-0 z-[5000] h-[80px] bg-[#050507]/80 backdrop-blur-xl border-b border-white/5 text-white transition-all duration-500">
+  <div class="max-w-7xl mx-auto h-full flex items-center justify-between px-6 md:px-12">
+    
+    <!-- Left side: Logo -->
+    <div class="flex items-center gap-10">
+      <a routerLink="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-2xl shadow-primary/40 group-hover:scale-105 transition-all duration-500 rotate-3 group-hover:rotate-0">
+          <span class="text-xl font-black italic text-white">U</span>
+        </div>
+        <span class="text-xl font-bold tracking-tighter hidden md:block">URBAN<span class="text-primary italic">AI</span></span>
+      </a>
     </div>
-    <span class="brand-name">UrbanAI</span>
-  </div>
+    
+    <!-- Center: Navigation (Hidden when logged in) -->
+    <div class="hidden lg:flex items-center gap-12" *ngIf="!(authService.user$ | async)">
+      <a href="#problem" class="text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-primary transition-colors">The_Mission</a>
+      <a href="#solution" class="text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-primary transition-colors">Our_Approach</a>
+      <a href="#analytics" class="text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-primary transition-colors">Community_Pulse</a>
+      <a href="#live-city" class="text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-primary transition-colors">Live_Insights</a>
+    </div>
 
-  <div class="nav-links">
-    <a href="#features">Features</a>
-    <a href="#live-city">Live City</a>
-    <a href="#how-it-works">How it works</a>
-    <a href="#analytics">Explore</a>
-  </div>
+    <!-- Right side: Actions -->
+    <div class="flex items-center gap-6">
+      
+      <ng-container *ngIf="authService.user$ | async as user; else guestActions">
+        <!-- Report Action -->
+        <a routerLink="/citizen-report" class="hidden md:flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 text-primary rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary/20 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+          Report Issue
+        </a>
 
-  <div class="nav-actions">
-    <button class="btn btn-secondary" routerLink="/dashboard">Log In</button>
-    <button class="btn btn-report">Report</button>
+        <!-- User Profile Brief -->
+        <div class="flex items-center gap-5 pl-6 border-l border-white/10">
+          <div class="hidden md:flex flex-col items-end leading-tight">
+            <p class="text-sm font-bold text-white">{{ user.name }}</p>
+            <p class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">Active Citizen</p>
+          </div>
+          
+          <div class="relative group">
+            <img [src]="user.picture || 'https://ui-avatars.com/api/?name=' + user.name + '&background=10B981&color=fff'" 
+                 class="w-10 h-10 rounded-xl border-2 border-white/10 group-hover:border-primary transition-all duration-300 cursor-pointer object-cover shadow-lg" 
+                 [alt]="user.name">
+            
+            <!-- Dropdown -->
+            <div class="absolute right-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+              <div class="w-56 bg-[#0d0d12] border border-white/10 rounded-[1.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-2xl">
+                <div class="p-5 border-b border-white/5 bg-white/[0.02]">
+                  <p class="text-xs text-textMuted uppercase font-bold tracking-widest mb-1">Impact Score</p>
+                  <p class="text-2xl font-black text-emerald-400">{{ user.impactScore }} <span class="text-[10px] text-textMuted font-normal">XP</span></p>
+                </div>
+                <div class="p-2">
+                  <a routerLink="/profile" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-sm rounded-xl font-medium text-white/70 hover:text-white">
+                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    View Dashboard
+                  </a>
+                  <button (click)="logout()" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-rose-500/10 text-rose-400 transition-colors text-sm rounded-xl font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #guestActions>
+        <div class="flex items-center gap-6">
+          <a routerLink="/login" class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 hover:text-white transition-colors">Sign_In</a>
+          <a routerLink="/login" class="px-6 py-2.5 bg-primary text-black rounded-lg text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-blue-600 transition-all shadow-xl shadow-primary/20">
+            Start_Impact
+          </a>
+        </div>
+      </ng-template>
+
+    </div>
   </div>
-</nav>
+</header>

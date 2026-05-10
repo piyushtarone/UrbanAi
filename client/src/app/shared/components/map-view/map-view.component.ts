@@ -1,6 +1,7 @@
-import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, Inject } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, Inject, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as L from 'leaflet';
+import { ReportService, Issue } from '../../../core/services/report.service';
 
 interface City {
   name: string;
@@ -39,16 +40,13 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
   private currentTileLayer?: L.TileLayer;
   
   cities: City[] = [
-    { name: 'Global View', lat: 20, lng: 77, zoom: 4 },
-    { name: 'Mumbai', lat: 19.0760, lng: 72.8777, zoom: 12 },
-    { name: 'Delhi', lat: 28.7041, lng: 77.1025, zoom: 12 },
-    { name: 'Pune', lat: 18.5204, lng: 73.8567, zoom: 12 },
-    { name: 'Bangalore', lat: 12.9716, lng: 77.5946, zoom: 12 },
-    { name: 'Hyderabad', lat: 17.3850, lng: 78.4867, zoom: 12 }
+    { name: 'Global View', lat: 20, lng: 77, zoom: 4 }
   ];
 
   selectedCity: City = this.cities[0];
   isLoading = true;
+  currentLayer: string = 'Civic';
+  currentCity: string = 'Global View';
 
   mapStyles: MapStyle[] = [
     { 
@@ -79,16 +77,14 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
 
   selectedStyle: MapStyle = this.mapStyles[2];
   
-  mockIncidents: Incident[] = [
-    { type: 'emergency', lat: 19.08, lng: 72.88, description: 'Water main burst at Andheri', timestamp: '10 mins ago' },
-    { type: 'traffic', lat: 19.07, lng: 72.86, description: 'Heavy congestion on Western Express Highway', timestamp: '25 mins ago' },
-    { type: 'resolved', lat: 19.10, lng: 72.85, description: 'Street light repair completed in Juhu', timestamp: '1 hour ago' },
-    { type: 'emergency', lat: 28.71, lng: 77.11, description: 'Power outage in Sector 5', timestamp: '5 mins ago' },
-    { type: 'traffic', lat: 28.69, lng: 77.09, description: 'Accident reported on Outer Ring Road', timestamp: '15 mins ago' },
-    { type: 'emergency', lat: 12.98, lng: 77.60, description: 'Building fire reported in Indiranagar', timestamp: 'Just now' }
-  ];
+  liveIncidents: Issue[] = [];
+  selectedIssue: Issue | null = null;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private cdr: ChangeDetectorRef,
+    private reportService: ReportService
+  ) {}
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -104,7 +100,7 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
 
   private initMap(): void {
     try {
-      if (!this.mapContainer) {
+      if (!this.mapContainer || this.map) {
         return;
       }
       
@@ -116,16 +112,92 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
 
       this.setMapStyle(this.selectedStyle);
 
-      this.isLoading = false;
-
       L.control.zoom({
         position: 'bottomright'
       }).addTo(this.map);
 
-      this.updateMarkers();
+      // Fetch live data instead of immediate update
+      this.loadLiveIncidents();
+
+      // Ensure loading state is cleared and map is resized
+      setTimeout(() => {
+        this.isLoading = false;
+        if (this.map) {
+          this.map.invalidateSize();
+        }
+        this.cdr.detectChanges();
+      }, 300);
+
     } catch (error) {
+      console.error('Map Init Error:', error);
       this.isLoading = false;
     }
+  }
+
+  private loadLiveIncidents() {
+    this.reportService.getAllReports().subscribe({
+      next: async (issues) => {
+        // Filter out issues that don't have valid locations
+        this.liveIncidents = issues.filter(i => i.location && i.location.lat && i.location.lng);
+        
+        // Dynamically build cities based on live issues
+        const uniqueCities = new Map<string, City>();
+        uniqueCities.set('Global View', { name: 'Global View', lat: 20, lng: 77, zoom: 4 });
+
+        for (const inc of this.liveIncidents) {
+           let found = false;
+           for (const city of uniqueCities.values()) {
+              if (city.name !== 'Global View') {
+                 const dLat = Math.abs(city.lat - inc.location!.lat);
+                 const dLng = Math.abs(city.lng - inc.location!.lng);
+                 if (dLat < 0.5 && dLng < 0.5) {
+                    found = true;
+                    break;
+                 }
+              }
+           }
+           if (!found) {
+              try {
+                // Reverse geocode to get the real city name automatically
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${inc.location!.lat}&lon=${inc.location!.lng}`);
+                const data = await res.json();
+                const cityName = data.address?.city || data.address?.town || data.address?.state_district || 'Unknown Region';
+                if (cityName && !uniqueCities.has(cityName)) {
+                   uniqueCities.set(cityName, {
+                      name: cityName,
+                      lat: inc.location!.lat,
+                      lng: inc.location!.lng,
+                      zoom: 12
+                   });
+                }
+              } catch (e) {
+                console.error('Reverse geocoding error', e);
+              }
+           }
+        }
+        
+        this.cities = Array.from(uniqueCities.values());
+        
+        // If current selected city is not in the new list, reset to Global View
+        if (!this.cities.find(c => c.name === this.selectedCity.name)) {
+           this.selectedCity = this.cities[0];
+           this.currentCity = this.selectedCity.name;
+           if (this.map) {
+             this.map.flyTo([this.selectedCity.lat, this.selectedCity.lng], this.selectedCity.zoom);
+           }
+        }
+
+        this.updateMarkers();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Failed to load incidents', err);
+      }
+    });
+  }
+
+  getSelectedCity(): City {
+    return this.selectedCity;
   }
 
   onCityChange(event: Event): void {
@@ -133,6 +205,7 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
     const city = this.cities.find(c => c.name === cityName);
     if (city && this.map) {
       this.selectedCity = city;
+      this.currentCity = city.name;
       this.map.flyTo([city.lat, city.lng], city.zoom, {
         duration: 1.5
       });
@@ -170,14 +243,15 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
 
     // Filter incidents based on city (within 1 degree for dummy logic)
     const activeIncidents = this.selectedCity.name === 'Global View' 
-      ? this.mockIncidents 
-      : this.mockIncidents.filter(inc => 
-          Math.abs(inc.lat - this.selectedCity.lat) < 1 && 
-          Math.abs(inc.lng - this.selectedCity.lng) < 1
+      ? this.liveIncidents 
+      : this.liveIncidents.filter(inc => 
+          inc.location && 
+          Math.abs(inc.location.lat - this.selectedCity.lat) < 1 && 
+          Math.abs(inc.location.lng - this.selectedCity.lng) < 1
         );
 
     activeIncidents.forEach(inc => {
-      const color = this.getIncidentColor(inc.type);
+      const color = this.getIncidentColor(inc.category);
       
       const customIcon = L.divIcon({
         className: 'custom-div-icon',
@@ -191,30 +265,35 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
         iconAnchor: [12, 12]
       });
 
-      const marker = L.marker([inc.lat, inc.lng], { icon: customIcon }).addTo(this.map!);
+      const marker = L.marker([inc.location!.lat, inc.location!.lng], { icon: customIcon }).addTo(this.map!);
 
-      const popupContent = `
-        <div class="p-2 min-w-[150px]">
-          <div class="flex items-center mb-1">
-            <span class="w-2 h-2 rounded-full mr-2" style="background-color: ${color}"></span>
-            <span class="text-xs font-bold uppercase text-gray-500">${inc.type}</span>
-          </div>
-          <p class="text-sm font-semibold text-gray-800 mb-1">${inc.description}</p>
-          <p class="text-[10px] text-gray-400">${inc.timestamp}</p>
-        </div>
-      `;
+      marker.on('click', () => {
+        this.selectedIssue = inc;
+        this.cdr.detectChanges();
+        // Slightly pan to the marker so it's not hidden by the side panel
+        this.map?.setView([inc.location!.lat, inc.location!.lng], this.map.getZoom(), {
+          animate: true,
+          duration: 0.5
+        });
+      });
 
-      marker.bindPopup(popupContent);
       this.markers.push(marker as L.Layer);
     });
   }
 
-  private getIncidentColor(type: string): string {
-    switch (type) {
-      case 'emergency': return '#ef4444'; // red-500
-      case 'traffic': return '#f59e0b'; // amber-500
-      case 'resolved': return '#10b981'; // emerald-500
-      default: return '#3b82f6'; // blue-500
+  closeIssueCard() {
+    this.selectedIssue = null;
+    this.cdr.detectChanges();
+  }
+
+  private getIncidentColor(category: string): string {
+    switch (category) {
+      case 'Infrastructure': return '#ef4444'; // red-500
+      case 'Utilities': return '#3b82f6'; // blue-500
+      case 'Sanitation': return '#10b981'; // emerald-500
+      case 'Public Safety': return '#f59e0b'; // amber-500
+      case 'Green Spaces': return '#84cc16'; // lime-500
+      default: return '#8b5cf6'; // violet-500
     }
   }
 }

@@ -7,8 +7,8 @@
         Join the hundreds of urban planners and city officials who are already using UrbanAI to build smarter, more sustainable cities.
       </p>
       <div class="cta-actions">
-        <button class="btn btn-primary">Get Started Now</button>
-        <button class="btn btn-secondary">Contact Sales</button>
+        <button [routerLink]="authService.isAuthenticated() ? '/citizen-report' : '/login'" class="btn btn-primary">Start Impact Now</button>
+        <button class="btn btn-secondary">Learn More</button>
       </div>
     </div>
   </div>

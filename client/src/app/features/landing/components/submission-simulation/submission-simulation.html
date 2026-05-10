@@ -1,0 +1,137 @@
+<section class="py-32 relative overflow-hidden bg-slate-900/30" id="take-action">
+  <div class="container mx-auto px-6 max-w-5xl">
+    
+    <!-- Initial CTA State -->
+    <div *ngIf="viewState === 'cta'" class="text-center space-y-12 animate-fade-in py-12">
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-sm border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono uppercase tracking-[0.3em]">
+          Join the Community
+        </div>
+        <h2 class="text-6xl lg:text-8xl font-serif tracking-tight leading-tight text-white">
+          Ready to make <br>
+          <span class="text-primary italic">an impact?</span>
+        </h2>
+        <p class="text-xl text-slate-400 font-light max-w-2xl mx-auto leading-relaxed">
+          The power to transform your neighborhood is in your hands. Join thousands of citizens making our city better, one small action at a time.
+        </p>
+      </div>
+      <button class="px-12 py-6 bg-primary text-slate-950 font-bold rounded-sm shadow-[0_20px_40px_-10px_rgba(16,185,129,0.3)] hover:translate-y-[-2px] transition-all group flex items-center gap-4 mx-auto uppercase tracking-widest text-sm" (click)="startReporting()">
+        Share a Concern
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dummy Login State -->
+    <div *ngIf="viewState === 'login'" class="glass max-w-md mx-auto p-12 animate-fade-in rounded-sm">
+      <div class="text-center mb-10 space-y-2">
+        <h3 class="text-2xl font-serif text-white italic">Welcome Back</h3>
+        <p class="text-xs text-slate-500 font-medium">Verify your account to continue contributing</p>
+      </div>
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <label class="text-[10px] uppercase font-mono text-slate-500 tracking-[0.2em] ml-1">Phone Number</label>
+          <input type="text" placeholder="+1 000 000 000" class="w-full bg-slate-950 border border-white/5 rounded-sm px-6 py-4 text-white text-sm font-medium outline-none focus:border-primary/40 transition-all">
+        </div>
+        <button class="w-full py-5 bg-primary text-slate-950 font-bold rounded-sm uppercase tracking-widest text-xs" (click)="handleLogin()">Get Verification Code</button>
+      </div>
+    </div>
+
+    <!-- Reporting Form State -->
+    <div *ngIf="viewState === 'form'" class="glass p-12 animate-fade-in rounded-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-16 pb-8 border-b border-white/5">
+        <div class="space-y-2">
+          <h3 class="text-3xl font-serif text-white italic">Share Your Update</h3>
+          <p class="text-xs text-slate-500 font-medium font-mono">STEP 02 // PROVIDE CONTEXT</p>
+        </div>
+        <div class="px-5 py-2 border border-primary/20 text-primary text-[10px] font-mono uppercase tracking-widest rounded-sm">
+          Contribution Mode
+        </div>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div class="space-y-8">
+          <div class="space-y-3">
+            <label class="text-[10px] uppercase font-mono text-slate-500 tracking-[0.2em] ml-1">Current Location</label>
+            <div class="flex items-center gap-4 bg-slate-950 border border-white/5 rounded-sm px-6 py-4 text-xs font-medium text-white">
+              <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+              {{reportData.location}}
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <label class="text-[10px] uppercase font-mono text-slate-500 tracking-[0.2em] ml-1">How can we help?</label>
+            <textarea [(ngModel)]="reportData.description" placeholder="Describe the issue you've noticed..." rows="5" class="w-full bg-slate-950 border border-white/5 rounded-sm px-6 py-4 text-white text-sm font-medium outline-none focus:border-primary/40 transition-all resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="space-y-3">
+            <label class="text-[10px] uppercase font-mono text-slate-500 tracking-[0.2em] ml-1">Visual Reference</label>
+            <div class="aspect-video bg-slate-950 border border-white/10 rounded-sm flex flex-col items-center justify-center space-y-4 group cursor-pointer hover:border-primary/30 transition-all shadow-inner relative overflow-hidden">
+              <div class="w-12 h-12 rounded-sm bg-white/5 flex items-center justify-center group-hover:bg-primary/10 transition-all">
+                <svg class="w-6 h-6 text-slate-500 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                </svg>
+              </div>
+              <span class="text-[10px] text-slate-500 font-mono uppercase tracking-widest group-hover:text-white transition-colors">Add a Photo</span>
+            </div>
+          </div>
+          <button class="w-full py-6 bg-primary text-slate-950 font-bold rounded-sm uppercase tracking-widest text-xs shadow-lg hover:translate-y-[-2px] transition-all" (click)="submitReport()">Send My Update</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div *ngIf="viewState === 'success'" class="text-center space-y-16 animate-fade-in py-12">
+      <div class="relative inline-block">
+        <div class="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mx-auto border border-primary/30">
+          <svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="space-y-4">
+        <h3 class="text-5xl lg:text-7xl font-serif text-white tracking-tight italic">Thank you.</h3>
+        <p class="text-xl text-slate-400 font-light max-w-xl mx-auto">Your contribution has been received and added to the community map. Together, we're building a better city.</p>
+      </div>
+
+      <div class="max-w-xl mx-auto glass p-10 space-y-10 rounded-sm">
+        <div class="flex items-center justify-between border-b border-white/5 pb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+            <span class="text-[10px] text-slate-500 uppercase font-mono tracking-widest">Next Steps</span>
+          </div>
+          <span class="text-primary text-[10px] font-mono uppercase tracking-widest">Update Received</span>
+        </div>
+        
+        <div class="grid gap-4">
+          <div class="flex items-center gap-6 text-left p-6 bg-slate-950 border border-white/5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center border border-primary/20">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 uppercase font-mono tracking-widest mb-1">Status</div>
+              <div class="text-sm font-bold text-white italic">Community Verification in Progress</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-6 text-left p-6 bg-slate-950 border border-white/5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-secondary/10 flex items-center justify-center border border-secondary/20">
+              <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 uppercase font-mono tracking-widest mb-1">Routing</div>
+              <div class="text-sm font-bold text-white italic">Local Department Notified</div>
+            </div>
+          </div>
+        </div>
+        
+        <button class="w-full py-4 border border-white/10 text-white text-[10px] font-mono uppercase tracking-widest rounded-sm hover:bg-white/5 transition-all" (click)="reset()">View My Impact Profile</button>
+      </div>
+    </div>
+
+  </div>
+</section>

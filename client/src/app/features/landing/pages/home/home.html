@@ -1,31 +1,22 @@
-<div class="landing-page">
-  <app-navbar></app-navbar>
-  
-  <main>
-    <app-hero-section></app-hero-section>
-    
-    <app-feature-cards></app-feature-cards>
-    
-    <app-live-city></app-live-city>
-    
-    <app-how-it-works></app-how-it-works>
-    
-    <app-analytics-section></app-analytics-section>
-    
-    <app-testimonials></app-testimonials>
-    
-    <app-call-to-action></app-call-to-action>
-  </main>
+<app-landing-navbar></app-landing-navbar>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-logo">UrbanAI</div>
-      <p>&copy; 2026 UrbanAI. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">Contact</a>
-      </div>
-    </div>
-  </footer>
-</div>
+<main class="bg-black min-h-screen overflow-x-hidden">
+  
+  <!-- Always show Hero Section on landing page -->
+  <app-hero-section></app-hero-section>
+
+  <!-- Common Landing Sections -->
+  <app-analytics-section></app-analytics-section>
+  <app-live-city></app-live-city>
+  <app-problem-section></app-problem-section>
+  <app-solution-section></app-solution-section>
+  <app-reporting-demo></app-reporting-demo>
+  <app-gamification-section></app-gamification-section>
+</main>
+
+<footer class="bg-black py-20 border-t border-white/5">
+  <div class="container mx-auto px-6 text-center">
+    <div class="text-2xl font-serif italic text-white mb-6 tracking-tighter font-black">URBAN<span class="text-primary italic">AI</span></div>
+    <div class="text-slate-500 text-sm font-medium opacity-50">© 2026 UrbanAI. Built for future cities.</div>
+  </div>
+</footer>

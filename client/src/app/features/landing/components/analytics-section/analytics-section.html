@@ -1,80 +1,93 @@
-<section class="analytics-section" id="analytics">
-  <div class="section-container">
-    <div class="section-header">
-      <span class="sub-title">By the Numbers</span>
-      <h2 class="section-title">Outcomes you can <span class="gradient-text">measure.</span></h2>
+<section class="py-32 bg-slate-950 relative overflow-hidden" id="analytics">
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="mb-20 max-w-4xl">
+      <span class="text-primary text-[10px] font-mono uppercase tracking-[0.3em] block mb-4">// SYSTEM_ANALYTICS_V4</span>
+      <h2 class="text-5xl lg:text-7xl font-serif text-white tracking-tight leading-tight">
+        Measurable impact on <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent italic">urban ecosystems.</span>
+      </h2>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="label">Total Issues</span>
-        <div class="value">12,840</div>
-        <div class="trend up">+12% vs last month</div>
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+      <div class="glass p-10 rounded-sm border border-white/5 transition-all duration-500 relative overflow-hidden group hover:border-primary/20 hover:bg-primary/[0.02] hover:-translate-y-1">
+        <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold block">Live Data Stream</span>
+        <div #statNumber class="text-6xl font-mono text-white mb-4 block">12.8k</div>
+        <div class="flex items-center gap-2 mt-6 text-xs font-bold text-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7 7 7M5 19l7-7 7 7"/></svg>
+          +14% EFFICIENCY
+        </div>
       </div>
       
-      <div class="stat-card">
-        <span class="label">Resolved</span>
-        <div class="value">87%</div>
-        <div class="progress-bar">
-          <div class="progress" style="width: 87%"></div>
+      <div class="glass p-10 rounded-sm border border-white/5 transition-all duration-500 relative overflow-hidden group hover:border-primary/20 hover:bg-primary/[0.02] hover:-translate-y-1">
+        <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold block">Average Response</span>
+        <div #statNumber class="text-6xl font-mono text-white mb-4 block">42m</div>
+        <div class="flex items-center gap-2 mt-6 text-xs font-bold text-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7 7 7M5 19l7-7 7 7"/></svg>
+          -22m LATENCY
         </div>
       </div>
 
-      <div class="stat-card">
-        <span class="label">Active Problems</span>
-        <div class="value">1,284</div>
-        <div class="trend down">-5% vs last week</div>
+      <div class="glass p-10 rounded-sm border border-white/5 transition-all duration-500 relative overflow-hidden group hover:border-primary/20 hover:bg-primary/[0.02] hover:-translate-y-1">
+        <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold block">Citizen Trust Index</span>
+        <div #statNumber class="text-6xl font-mono text-white mb-4 block">94.8</div>
+        <div class="flex items-center gap-2 mt-6 text-xs font-bold text-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7 7 7M5 19l7-7 7 7"/></svg>
+          PEAK_VERIFIED
+        </div>
       </div>
     </div>
 
-    <div class="charts-container">
-      <div class="chart-box main-chart">
-        <div class="chart-header">
+    <div class="grid lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 glass p-10 rounded-sm border border-white/5 h-full">
+        <div class="flex justify-between items-start mb-10">
           <div>
-            <span class="label">Issues Over Time</span>
-            <h4 class="chart-title">Last 12 months</h4>
+            <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold block">Resolution Velocity</span>
+            <h4 class="text-xl text-white font-serif italic mt-1">Annual Performance Metrics</h4>
           </div>
-          <div class="chart-stat">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5H7z"/></svg>
-            24% vs last year
+          <div class="bg-primary/10 text-primary px-3 py-1 rounded-sm text-[10px] font-bold flex items-center gap-2">
+            ANALYTICS_VERIFIED
           </div>
         </div>
-        <div class="chart-placeholder">
-          <!-- Simple SVG Area Chart Simulation -->
-          <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+        <div class="relative h-[250px] w-full flex items-center justify-center">
+          <svg viewBox="0 0 800 200" preserveAspectRatio="none" class="w-full h-full opacity-80">
             <defs>
               <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.3"/>
-                <stop offset="100%" stop-color="#00F2FF" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
               </linearGradient>
             </defs>
-            <path d="M0,180 Q100,160 200,140 T400,100 T600,60 T800,20 L800,200 L0,200 Z" fill="url(#chartGradient)"/>
-            <path d="M0,180 Q100,160 200,140 T400,100 T600,60 T800,20" fill="none" stroke="#00F2FF" stroke-width="3"/>
+            <path d="M0,180 L100,160 L200,170 L300,120 L400,130 L500,80 L600,90 L700,40 L800,20 L800,200 L0,200 Z" fill="url(#chartGradient)"/>
+            <path d="M0,180 L100,160 L200,170 L300,120 L400,130 L500,80 L600,90 L700,40 L800,20" fill="none" stroke="#10B981" stroke-width="2"/>
           </svg>
         </div>
       </div>
 
-      <div class="chart-box secondary-chart">
-        <div class="chart-header">
-          <span class="label">Category Split</span>
-          <h4 class="chart-title">By type</h4>
-        </div>
-        <div class="chart-placeholder donut">
-          <!-- Simple SVG Donut Chart Simulation -->
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="15"/>
-            <circle cx="50" cy="50" r="40" fill="none" stroke="#00F2FF" stroke-width="15" stroke-dasharray="180 251" stroke-dashoffset="0"/>
-            <circle cx="50" cy="50" r="40" fill="none" stroke="#7000FF" stroke-width="15" stroke-dasharray="60 251" stroke-dashoffset="-180"/>
-            <circle cx="50" cy="50" r="40" fill="none" stroke="#3B82F6" stroke-width="15" stroke-dasharray="30 251" stroke-dashoffset="-240"/>
-          </svg>
-          <div class="donut-center">
-            <span class="total">100%</span>
+      <div class="glass p-10 rounded-sm border border-white/5 h-full">
+        <div class="flex justify-between items-start mb-10">
+          <div>
+            <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold block">Network Distribution</span>
+            <h4 class="text-xl text-white font-serif italic mt-1">Regional Stats</h4>
           </div>
         </div>
-        <div class="chart-legend">
-          <div class="legend-item"><span class="dot cyan"></span> Infrastructure</div>
-          <div class="legend-item"><span class="dot purple"></span> Safety</div>
-          <div class="legend-item"><span class="dot blue"></span> Other</div>
+        <div class="relative h-[180px] w-full flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="8"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="180 251" stroke-dashoffset="0"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-2xl font-mono text-white">72%</span>
+            <span class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold">Coverage</span>
+          </div>
+        </div>
+        <div class="mt-8 space-y-3">
+          <div class="flex items-center gap-3 text-xs text-slate-400 font-medium">
+            <span class="w-2 h-2 rounded-full bg-primary"></span> Infrastructure (Central)
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-400 font-medium">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span> Safety Network
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-400 font-medium">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span> Public Works
+          </div>
         </div>
       </div>
     </div>

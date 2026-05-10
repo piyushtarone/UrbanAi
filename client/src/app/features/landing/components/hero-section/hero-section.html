@@ -1,46 +1,84 @@
-<section class="hero-container">
-  <div class="hero-glow-1"></div>
-  <div class="hero-glow-2"></div>
-  
-  <div class="hero-content centered">
-    <div class="badge">
-      <span class="pulsing-dot"></span>
-      Next Gen Urban Analytics
-    </div>
-    
-    <h1 class="hero-title">
-      Smart City Intelligence, <br>
-      <span class="gradient-text">Simplified</span>
-    </h1>
-    
-    <p class="hero-description">
-      Track issues, explore data, and take action — all in one platform built for the next generation of smart cities.
-    </p>
-    
-    <div class="hero-actions">
-      <button class="btn btn-explore">
-        Explore My City
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </button>
-      <button class="btn btn-outline-report">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        Report an Issue
-      </button>
-    </div>
+<section class="relative min-h-[90vh] flex items-center overflow-hidden pt-32 pb-20">
+  <!-- Professional Background -->
+  <div class="absolute inset-0 z-0">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 clip-path-slant"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(16,185,129,0.05)_0%,transparent_50%)]"></div>
   </div>
 
-  <div class="hero-visual">
-    <div class="visual-card">
-      <app-animated-map-preview></app-animated-map-preview>
-      <div class="overlay-stats">
-        <div class="stat-item">
-          <span class="label">Traffic Load</span>
-          <span class="value">84%</span>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Content Side -->
+      <div class="lg:col-span-7 space-y-12 hero-content">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-sm border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono uppercase tracking-[0.3em] animate-fade-in">
+          <span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+          Connected & Active
         </div>
-        <div class="stat-item">
-          <span class="label">Active Nodes</span>
-          <span class="value">1,248</span>
+        
+        <div class="space-y-6">
+          <h1 class="text-6xl lg:text-8xl font-serif tracking-tight leading-tight text-white">
+            Care for Your City. <br>
+            <span class="text-primary italic">Better Together.</span>
+          </h1>
+          <p class="text-lg text-slate-400 max-w-xl leading-relaxed font-light">
+            Empowering citizens to shape their neighborhoods. A simple report can lead to lasting change for your entire community.
+          </p>
         </div>
+        
+        <div class="flex flex-wrap items-center gap-6">
+          <button [routerLink]="authService.isAuthenticated() ? '/citizen-report' : '/login'" 
+                  class="px-10 py-4 bg-primary text-slate-900 font-bold rounded-sm hover:translate-y-[-2px] transition-all shadow-[0_20px_40px_-10px_rgba(16,185,129,0.3)]">
+            Start Impact
+          </button>
+          <button [routerLink]="authService.isAuthenticated() ? '/citizen-report' : '/login'" 
+                  class="px-8 py-4 text-white/80 font-medium hover:text-white transition-all flex items-center gap-2 group">
+            Share a Concern 
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+        </div>
+
+        <!-- Metric Bar -->
+        <div class="grid grid-cols-3 gap-8 pt-12 border-t border-white/5">
+          <div>
+            <div class="text-2xl font-mono text-white">84ms</div>
+            <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Global Latency</div>
+          </div>
+          <div>
+            <div class="text-2xl font-mono text-white">99.9%</div>
+            <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Uptime SLA</div>
+          </div>
+          <div>
+            <div class="text-2xl font-mono text-white">AES-256</div>
+            <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Encryption</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduced Width Map Side -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative z-10 glass-card p-2 rounded-lg border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] group">
+          <div class="aspect-[4/5] rounded-sm overflow-hidden bg-slate-950">
+            <app-animated-map-preview></app-animated-map-preview>
+            
+            <!-- HUD Elements -->
+            <div class="absolute inset-0 pointer-events-none p-6">
+              <div class="h-full border border-primary/20 rounded-sm relative">
+                <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+                <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+                <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+                
+                <div class="absolute top-4 left-4 font-mono text-[8px] text-primary/60">
+                  LIVE_FEED // ACTIVE <br>
+                  COMMUNITY_HUB_01
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary/20 rounded-full blur-[100px] -z-10 animate-pulse"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-primary/20 rounded-full blur-[100px] -z-10 animate-glow-pulse"></div>
       </div>
     </div>
   </div>

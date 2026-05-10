@@ -1,63 +1,46 @@
-<section class="live-city-section" id="live-city">
-  <div class="section-container">
-    <div class="section-header">
-      <span class="sub-title">Live City Overview</span>
-      <h2 class="section-title">The pulse of your city, <br><span class="gradient-text">visualized.</span></h2>
-      
-      <div class="view-switcher">
-        <button class="switch-btn active">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-          Map View
-        </button>
-        <button class="switch-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-          List View
-        </button>
-        <button class="switch-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-          Stats View
-        </button>
+<section class="py-32 relative overflow-hidden bg-slate-950" id="live-city">
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="max-w-3xl mb-20">
+      <div class="text-primary font-mono text-[10px] uppercase tracking-[0.3em] mb-4">Real-Time Spatial Intelligence</div>
+      <h2 class="text-5xl font-serif text-white leading-tight">
+        The Pulse of Your City, <br>
+        <span class="text-primary italic">Visualized.</span>
+      </h2>
+    </div>
+
+    <!-- Stats Overlays -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      <div class="glass p-6 rounded-sm border-white/5">
+        <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Active Issues</div>
+        <div class="text-2xl font-mono text-white">1,284</div>
+      </div>
+      <div class="glass p-6 rounded-sm border-white/5">
+        <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Critical Zones</div>
+        <div class="text-2xl font-mono text-red-500">12</div>
+      </div>
+      <div class="glass p-6 rounded-sm border-white/5">
+        <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Avg Resolution</div>
+        <div class="text-2xl font-mono text-primary">4.2h</div>
+      </div>
+      <div class="glass p-6 rounded-sm border-white/5">
+        <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Impact Score</div>
+        <div class="text-2xl font-mono text-accent">94.8</div>
       </div>
     </div>
 
-    <div class="filters-bar">
-      <div class="filter-group">
-        <span class="filter-label">Category</span>
-        <div class="filter-options">
-          <button *ngFor="let cat of categories" 
-                  [class.active]="selectedCategory === cat"
-                  (click)="setCategory(cat)">
-            {{cat}}
-          </button>
-        </div>
-      </div>
-      
-      <div class="filter-group">
-        <span class="filter-label">Status</span>
-        <div class="filter-options">
-          <button *ngFor="let stat of statuses"
-                  [class.active]="selectedStatus === stat"
-                  (click)="setStatus(stat)">
-            {{stat}}
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="map-container">
-      <div class="map-overlay-top">
-        <span class="live-indicator">
-          <span class="dot"></span> Live - 40.7128°N, 74.0060°W
-        </span>
-        <span class="signal-count">7 signals</span>
-      </div>
-      
-      <div class="map-placeholder">
-        <!-- We will integrate the real map component here -->
+    <!-- Reduced Width Map Container -->
+    <div class="max-w-5xl mx-auto">
+      <div class="relative aspect-video rounded-sm overflow-hidden border border-white/10 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.8)]">
         <app-map-view></app-map-view>
+        
+        <!-- HUD Corners -->
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/40"></div>
+          <div class="absolute top-0 right-0 w-8 h-8 border-t border-r border-primary/40"></div>
+          <div class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-primary/40"></div>
+          <div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/40"></div>
+        </div>
       </div>
-
-      <div class="map-glow"></div>
     </div>
   </div>
 </section>

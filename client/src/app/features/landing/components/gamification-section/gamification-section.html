@@ -1,0 +1,58 @@
+<section class="py-32 relative overflow-hidden" id="gamification">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-24 items-center">
+      <div class="order-2 lg:order-1 relative">
+        <!-- Badge Grid Animation -->
+        <div class="grid grid-cols-2 gap-6">
+          <div *ngFor="let badge of badges; let i = index" 
+               [style.animation-delay]="i * 0.2 + 's'"
+               class="glass p-10 flex flex-col items-center justify-center text-center group hover:border-primary/40 transition-all duration-700 bg-slate-900/40 rounded-sm hover:-translate-y-2">
+            <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">{{badge.icon}}</div>
+            <h4 class="font-serif italic text-xl mb-1 text-white">{{badge.name}}</h4>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-mono">{{badge.level}}</span>
+          </div>
+        </div>
+        
+        <!-- Decorative background glow -->
+        <div class="absolute -inset-10 bg-primary/5 blur-[120px] rounded-full -z-10 animate-glow-pulse"></div>
+      </div>
+
+      <div class="order-1 lg:order-2 space-y-12">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-sm border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono uppercase tracking-[0.3em]">
+            Community Recognition
+          </div>
+          <h2 class="text-5xl lg:text-7xl font-serif tracking-tight leading-tight text-white">
+            Your Efforts, <br>
+            <span class="text-primary italic">Celebrated.</span>
+          </h2>
+          <p class="text-xl text-slate-400 font-light leading-relaxed">
+            We believe in honoring the people who care for our city. Every contribution you make helps you grow as a community leader and inspires others to join the movement.
+          </p>
+        </div>
+        
+        <div class="space-y-8">
+          <div class="flex items-start gap-6 group">
+            <div class="w-12 h-12 rounded-sm border border-primary/20 flex items-center justify-center mt-1 group-hover:scale-105 transition-transform bg-primary/5">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <div class="space-y-1">
+              <h5 class="text-lg font-bold text-white italic font-serif">Impact Awards</h5>
+              <p class="text-sm text-slate-500 font-medium leading-relaxed">Personalized certificates that recognize your dedication to improving local infrastructure.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6 group">
+            <div class="w-12 h-12 rounded-sm border border-secondary/20 flex items-center justify-center mt-1 group-hover:scale-105 transition-transform bg-secondary/5">
+              <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <div class="space-y-1">
+              <h5 class="text-lg font-bold text-white italic font-serif">Community Leadership</h5>
+              <p class="text-sm text-slate-500 font-medium leading-relaxed">Grow from an active citizen to a recognized leader in urban development.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
