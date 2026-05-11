@@ -1,2 +1,9 @@
 node_modules
 .env
+urbanai-deploy.zip
+deploy/
+dist/
+client/dist/
+server/dist/
+.DS_Store
+*.log

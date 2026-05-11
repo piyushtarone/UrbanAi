@@ -29,7 +29,7 @@ export interface Issue {
 })
 export class ReportService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5000/api/issues';
+  private apiUrl = '/api/issues';
 
   getMyReports(): Observable<Issue[]> {
     return this.http.get<Issue[]>(`${this.apiUrl}/my-reports`);

@@ -29,7 +29,7 @@ export class AuthService {
   private initializedSubject = new BehaviorSubject<boolean>(false);
   initialized$ = this.initializedSubject.asObservable();
   
-  private apiUrl = 'http://localhost:5000/api/auth';
+  private apiUrl = '/api/auth';
 
   constructor() {
     this.socialAuthService.authState.subscribe((socialUser) => {

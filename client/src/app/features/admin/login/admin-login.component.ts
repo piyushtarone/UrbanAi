@@ -83,7 +83,7 @@ export class AdminLoginComponent {
     this.loading = true;
     this.error = '';
 
-    this.http.post<any>('http://localhost:5000/api/auth/admin-login', {
+    this.http.post<any>('/api/auth/admin-login', {
       email: this.email,
       password: this.password
     }).subscribe({
